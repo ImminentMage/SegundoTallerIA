@@ -22,7 +22,7 @@ El sitio está construido como una aplicación frontend con **React**, **TypeScr
 Demo disponible en:
 
 - http://62.72.27.188:8083
-- URL objetivo institucional: `https://cinvestav.mx/Tallerdeinteligenciaartificialyaprendizajeautomáticoparalamedicinadeprecisiónydesistemas`
+- `https://cinvestav.mx/Tallerdeinteligenciaartificialyaprendizajeautomáticoparalamedicinadeprecisiónydesistemas`
 
 ## Tecnologías
 
