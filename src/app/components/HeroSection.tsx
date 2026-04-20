@@ -2,6 +2,11 @@ import { NeuralCanvas } from "./NeuralCanvas";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import cinvestavLogo from "../../../Ponentes/cinvestavipn_logo-Photoroom.png";
 
+const workshopAddress =
+  "Av. Instituto Politécnico Nacional No. 2508, Col. San Pedro Zacatenco, C.P. 07360, Ciudad de México";
+const googleMapsUrl = "https://maps.app.goo.gl/hHdnAtL52t6ptKWSA?g_st=aw";
+const teamsUrl = "https://teams.microsoft.com/meet/279414483498557?p=ocrj2My5qTWiwlohZg";
+
 const scienceChips = [
   { label: "Medicina de Precisión", color: "#e879f9" },
   { label: "scRNA-seq", color: "#a855f7" },
@@ -166,14 +171,41 @@ export function HeroSection() {
             </span>
           </div>
 
+          <div
+            className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2"
+            style={{
+              fontFamily: "Space Mono, monospace",
+              fontSize: "0.76rem",
+              color: "rgba(51, 65, 85, 0.8)",
+              letterSpacing: "0.04em",
+            }}
+          >
+            <span style={{ color: "#e879f9", fontWeight: 700 }}>2ª Ed.</span>
+            <span style={{ color: "rgba(148, 163, 184, 0.9)" }}>•</span>
+            <span
+              className="rounded-full px-3 py-1"
+              style={{
+                fontSize: "clamp(0.92rem, 1.3vw, 1.12rem)",
+                fontWeight: 800,
+                color: "#1e3a8a",
+                letterSpacing: "0.02em",
+                background: "linear-gradient(135deg, rgba(232,121,249,0.14), rgba(56,189,248,0.14))",
+                border: "1px solid rgba(125, 211, 252, 0.32)",
+                boxShadow: "0 10px 24px rgba(125, 211, 252, 0.12)",
+              }}
+            >
+              20 y 21 de abril de 2026
+            </span>
+          </div>
+
           <p
-            className="mb-8 max-w-xl"
+            className="mb-5 max-w-xl"
             style={{
               fontFamily: "Inter, sans-serif",
-              fontWeight: 400,
-              fontSize: "1rem",
-              lineHeight: 1.7,
-              color: "rgba(51, 65, 85, 0.9)",
+              fontWeight: 500,
+              fontSize: "clamp(1.12rem, 1.7vw, 1.35rem)",
+              lineHeight: 1.75,
+              color: "#7e22ce",
               fontStyle: "italic",
             }}
           >
@@ -181,48 +213,78 @@ export function HeroSection() {
             Biología
           </p>
 
-          <div className="flex flex-wrap gap-3 mb-4">
-            {[
-              { text: "20 y 21 de abril de 2026", accent: "#e879f9" },
-              { text: "Cinvestav – IPN, CIC - IPN", accent: "#38bdf8" },
-            ].map((chip) => (
-              <span
-                key={chip.text}
-                className="px-4 py-1.5 rounded-full"
-                style={{
-                  fontFamily: "Inter, sans-serif",
-                  fontSize: "0.85rem",
-                  fontWeight: 500,
-                  background: "rgba(255,255,255,0.88)",
-                  border: `1px solid ${chip.accent}55`,
-                  color: "#1e293b",
-                  backdropFilter: "blur(8px)",
-                }}
-              >
-                {chip.text}
-              </span>
-            ))}
-          </div>
-
-          <p
-            className="mb-10 pl-1"
+          <div
+            className="mb-10 max-w-2xl rounded-[1.6rem] p-5"
             style={{
-              fontFamily: "Space Mono, monospace",
-              fontSize: "0.72rem",
-              color: "rgba(71, 85, 105, 0.8)",
-              letterSpacing: "0.04em",
-              lineHeight: 1.6,
+              background: "linear-gradient(135deg, rgba(255,255,255,0.94), rgba(245,249,255,0.95))",
+              border: "1px solid rgba(125, 211, 252, 0.28)",
+              boxShadow: "0 18px 42px rgba(148, 163, 184, 0.14)",
             }}
           >
-            Lunes 20 de abril · Auditorio Jorge Suárez Díaz,
-            <br />
-            Departamento de Computación, Cinvestav
-          </p>
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+              <div className="max-w-lg">
+                <p
+                  style={{
+                    fontFamily: "Space Mono, monospace",
+                    fontSize: "clamp(1.3rem, 2.4vw, 1.7rem)",
+                    fontWeight: 800,
+                    color: "#be185d",
+                    letterSpacing: "0.03em",
+                    lineHeight: 1.4,
+                  }}
+                >
+                  20 de abril
+                </p>
+                <p
+                  style={{
+                    fontFamily: "Inter, sans-serif",
+                    fontSize: "1rem",
+                    fontWeight: 700,
+                    color: "#14213d",
+                    lineHeight: 1.55,
+                    marginTop: "0.35rem",
+                  }}
+                >
+                  Auditorio Jorge Suárez Díaz, Departamento de Computación - CINVESTAV
+                </p>
+              </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+              <div className="max-w-md">
+                <p
+                  style={{
+                    fontFamily: "Inter, sans-serif",
+                    fontSize: "0.94rem",
+                    color: "rgba(51, 65, 85, 0.92)",
+                    lineHeight: 1.65,
+                  }}
+                >
+                  {workshopAddress}
+                </p>
+                <a
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-full px-4 py-2 transition-all duration-300 hover:scale-[1.02]"
+                  style={{
+                    fontFamily: "Inter, sans-serif",
+                    fontSize: "0.92rem",
+                    fontWeight: 700,
+                    color: "#0f172a",
+                    background: "linear-gradient(135deg, rgba(232,121,249,0.16), rgba(56,189,248,0.14))",
+                    border: "1px solid rgba(125, 211, 252, 0.3)",
+                  }}
+                >
+                  Ver ubicación del Departamento de Computación
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <div className="flex flex-wrap items-stretch sm:items-center gap-4">
             <a
               href="#program"
-              className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full text-white transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+              className="inline-flex min-h-[56px] items-center justify-center gap-2.5 px-7 py-4 rounded-full text-white transition-all duration-300 hover:scale-105 hover:shadow-2xl"
               style={{
                 fontFamily: "Inter, sans-serif",
                 fontWeight: 600,
@@ -236,7 +298,7 @@ export function HeroSection() {
             </a>
             <a
               href="#talks"
-              className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full transition-all duration-300 hover:scale-105"
+              className="inline-flex min-h-[56px] items-center justify-center gap-2.5 px-7 py-4 rounded-full transition-all duration-300 hover:scale-105"
               style={{
                 fontFamily: "Inter, sans-serif",
                 fontWeight: 600,
@@ -249,6 +311,40 @@ export function HeroSection() {
             >
               Ponencias
             </a>
+            <div
+              className="flex min-h-[56px] flex-col justify-center rounded-[1.4rem] px-4 py-3"
+              style={{
+                background: "rgba(255,255,255,0.82)",
+                border: "1px solid rgba(125,211,252,0.24)",
+                backdropFilter: "blur(10px)",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "Space Mono, monospace",
+                  fontSize: "0.62rem",
+                  letterSpacing: "0.1em",
+                  color: "#7c3aed",
+                  textTransform: "uppercase",
+                }}
+              >
+                Transmisión en línea
+              </span>
+              <a
+                href={teamsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex items-center text-sm transition-opacity hover:opacity-80"
+                style={{
+                  fontFamily: "Inter, sans-serif",
+                  fontSize: "0.92rem",
+                  fontWeight: 600,
+                  color: "#1d4ed8",
+                }}
+              >
+                2o TIAAA-MPS 2026
+              </a>
+            </div>
           </div>
         </div>
 
@@ -359,53 +455,6 @@ export function HeroSection() {
               })}
             </div>
 
-            <div
-              className="absolute -bottom-6 -left-10 px-5 py-3 rounded-2xl"
-              style={{
-                background: "rgba(255, 255, 255, 0.92)",
-                border: "1px solid rgba(232,121,249,0.28)",
-                backdropFilter: "blur(20px)",
-                boxShadow: "0 12px 32px rgba(148, 163, 184, 0.16)",
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: "Space Grotesk, sans-serif",
-                  fontWeight: 700,
-                  fontSize: "1.4rem",
-                  color: "#e879f9",
-                }}
-              >
-                20–21 Abr
-              </div>
-              <div style={{ fontFamily: "Inter, sans-serif", fontSize: "0.72rem", color: "rgba(71, 85, 105, 0.76)" }}>
-                Abril de 2026
-              </div>
-            </div>
-
-            <div
-              className="absolute -top-4 -right-6 px-5 py-3 rounded-2xl"
-              style={{
-                background: "rgba(255, 255, 255, 0.92)",
-                border: "1px solid rgba(56,189,248,0.28)",
-                backdropFilter: "blur(20px)",
-                boxShadow: "0 12px 32px rgba(148, 163, 184, 0.16)",
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: "Space Grotesk, sans-serif",
-                  fontWeight: 700,
-                  fontSize: "1.4rem",
-                  color: "#38bdf8",
-                }}
-              >
-                2ª Ed.
-              </div>
-              <div style={{ fontFamily: "Inter, sans-serif", fontSize: "0.72rem", color: "rgba(71, 85, 105, 0.76)" }}>
-                Cinvestav – IPN
-              </div>
-            </div>
           </div>
         </div>
       </div>

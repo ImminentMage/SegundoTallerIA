@@ -61,7 +61,7 @@ export function Navbar() {
                 letterSpacing: "-0.01em",
               }}
             >
-              2º TIAAA–MPS
+              2º Taller de IA
             </span>
             <span
               style={{

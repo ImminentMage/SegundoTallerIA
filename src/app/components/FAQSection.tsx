@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
+import { linkifySpeakerContent } from "./speakerLinks";
 
 const faqs = [
   {
@@ -11,12 +12,12 @@ const faqs = [
     a: (
       <>
         El programa del lunes 20 de abril incluye la inauguración a las 9:00 h, una ponencia de
-        Alfonso Rojas Domínguez a las 9:15 h, la conferencia 'Redes de señalización oncogénica en la
+        {linkifySpeakerContent("Alfonso Rojas Domínguez")} a las 9:15 h, la conferencia 'Redes de señalización oncogénica en la
         migración de células cancerosas' de{" "}
         <a
           href="https://www.cinvestav.mx/zacatenco/farmacologia/conocimiento/directorio-de-investigacion/jose-vazquez-prado"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           José Vázquez Prado
         </a>{" "}
@@ -25,16 +26,16 @@ const faqs = [
         <a
           href="https://ccc.inaoep.mx/directorio-de-investigadores-y-personal/investigadores/leopoldo-altamirano-robles"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           Leopoldo Altamirano Robles
         </a>{" "}
-        a las 11:15 h, la ponencia de Irving Martínez Vargas sobre predicción de respuesta a
+        a las 11:15 h, la ponencia de {linkifySpeakerContent("Irving Martínez Vargas")} sobre predicción de respuesta a
         inmunoterapia a las 12:00 h, y una mesa redonda coordinada por{" "}
         <a
           href="https://cinvestav.mx/investigacion/directorio-de-investigacion/jose-matias-alvarado-mentado"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           Matías Alvarado
         </a>{" "}
@@ -55,7 +56,7 @@ const faqs = [
         <a
           href="https://www.cinvestav.mx/investigacion/directorio-de-investigacion/ana-lorena-gutierrez-escolano"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           Dra. Ana Lorena Gutiérrez Escolano
         </a>
@@ -64,13 +65,13 @@ const faqs = [
         <a
           href="https://ccc.inaoep.mx/directorio-de-investigadores-y-personal/investigadores/leopoldo-altamirano-robles"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           Dr. Leopoldo Altamirano Robles
         </a>
         , con una ponencia sobre reconocimiento de retinopatía leucémica apoyado en conocimiento
-        previo sobre retinopatía diabética y transferencia de aprendizaje; y al Dr. Irving Ulises
-        Martínez Vargas, con una ponencia sobre predicción de respuesta a inmunoterapia en cáncer de
+        previo sobre retinopatía diabética y transferencia de aprendizaje; y al{" "}
+        {linkifySpeakerContent("Dr. Irving Ulises Martínez Vargas")}, con una ponencia sobre predicción de respuesta a inmunoterapia en cáncer de
         mama utilizando scRNA-seq y modelos de aprendizaje automático.
       </>
     ),

@@ -1,23 +1,26 @@
 import { CalendarDays, Clock3, Coffee, ExternalLink, Link2, MapPin, Mic2, Presentation, Users } from "lucide-react";
 import posterArtwork from "../../../Ponentes/Cartel Taller ML&AI.jpeg";
+import { linkifySpeakerContent, renderSpeakerLink } from "./speakerLinks";
 
 const posterPageUrl = "https://sites.google.com/site/alfonsorojas/talleria";
-const matiasInstitutionalUrl =
-  "https://cinvestav.mx/investigacion/directorio-de-investigacion/jose-matias-alvarado-mentado";
-const anaLorenaInstitutionalUrl =
-  "https://www.cinvestav.mx/investigacion/directorio-de-investigacion/ana-lorena-gutierrez-escolano";
-const joseVazquezInstitutionalUrl =
-  "https://www.cinvestav.mx/zacatenco/farmacologia/conocimiento/directorio-de-investigacion/jose-vazquez-prado";
-const leopoldoInstitutionalUrl =
-  "https://ccc.inaoep.mx/directorio-de-investigadores-y-personal/investigadores/leopoldo-altamirano-robles";
-
-// TODO: Add official institutional page URLs for Dr. Alfonso Rojas Domínguez, Dr. Irving Ulises Martínez Vargas,
-// Dr. Ricardo Menchaca, Dr. Ricardo Barrón, Dra. Lourdes Noemí Santos, Dr. Jesús Yaljá Montiel and Dr. Andrés Espinal.
+const entryNotice =
+  "Importante: el registro para ingresar pudiera tardar varios minutos. Se recomienda hacerlo a las 8:30 am. De la entrada principal de Cinvestav al auditorio del Departamento de Computación, son 5 minutos caminando.";
+const cinvestavAddress =
+  "Av. Instituto Politécnico Nacional No. 2508, Col. San Pedro Zacatenco, C.P. 07360, Ciudad de México";
+const cinvestavMapsUrl = "https://maps.app.goo.gl/hHdnAtL52t6ptKWSA?g_st=aw";
+const cicAddress =
+  "Av. Luis Enrique Erro S/N, Unidad Profesional Adolfo López Mateos, Zacatenco, Alcaldía Gustavo A. Madero, C.P. 07738, Ciudad de México";
+const cicMapsUrl =
+  "https://www.google.com/maps/search/?api=1&query=Av.%20Luis%20Enrique%20Erro%20S%2FN%2C%20Unidad%20Profesional%20Adolfo%20L%C3%B3pez%20Mateos%2C%20Zacatenco%2C%20Alcald%C3%ADa%20Gustavo%20A.%20Madero%2C%20C.P.%2007738%2C%20Ciudad%20de%20M%C3%A9xico";
 
 type AgendaItem = {
   time: string;
   title?: string;
   speaker?: string;
+  institution?: string;
+  description?: string;
+  articleUrl?: string;
+  articleLabel?: string;
   location?: string;
   coordinator?: string;
   type: "session" | "talk" | "poster" | "coffee" | "meal" | "roundtable" | "closing";
@@ -27,15 +30,29 @@ type AgendaItem = {
 type ProgramDay = {
   dayLabel: string;
   heading: string;
+  locationName: string;
   coordinator: string;
   accent: string;
   items: AgendaItem[];
+};
+
+const talkSummaryTargets: Record<string, string> = {
+  "Reconocimiento de retinopatía leucémica usando el conocimiento de retinopatía diabética.":
+    "#ponencia-leopoldo-altamirano",
+  "Predicción de respuesta a la inmunoterapia en cáncer de mama con scRNA-seq y aprendizaje automático.":
+    "#ponencia-irving-martinez",
+  "Computación al rescate: predicción de complejos proteicos en infección viral, el caso FUT8–LC–VP1 en calicivirus felino.":
+    "#ponencia-ana-lorena",
+  "Sesión de posters": "#posters",
+  "Sesión de Posters": "#posters",
+  "Posters - Café": "#posters",
 };
 
 const programDays: ProgramDay[] = [
   {
     dayLabel: "Día 1",
     heading: "20 de abril · Auditorio Jorge Suárez Díaz, Depto. de Computación - CINVESTAV",
+    locationName: "Auditorio Jorge Suárez Díaz, Departamento de Computación - CINVESTAV",
     coordinator: "Coordinador: Dr. José Matías Alvarado Mentado, CINVESTAV",
     accent: "#e879f9",
     items: [
@@ -50,7 +67,7 @@ const programDays: ProgramDay[] = [
       {
         time: "09:15 - 09:25",
         title:
-          "Presentación del Taller de IA y Aprendizaje Automático para la Medicina de Precisión y de Sistemas, TIAAA-MPS 2026.",
+          "Presentación del Taller de IA y Aprendizaje Automático para la Medicina de Precisión y de Sistemas.",
         speaker: "Dr. José Matías Alvarado Mentado",
         location: "Auditorio Jorge Suárez Díaz, Depto. de Computación - CINVESTAV",
         coordinator: "Coordinador: Dr. José Matías Alvarado Mentado, CINVESTAV",
@@ -70,6 +87,9 @@ const programDays: ProgramDay[] = [
         time: "10:00 - 10:45",
         title: "Redes de señalización oncogénica en la migración de células cancerosas.",
         speaker: "Dr. José Vázquez Prado",
+        institution: "Departamento de Farmacología, Cinvestav.",
+        articleUrl: "/ResumenJoseVazquez.pdf",
+        articleLabel: "Ver resumen de la conferencia",
         location: "Auditorio Jorge Suárez Díaz, Depto. de Computación - CINVESTAV",
         coordinator: "Coordinador: Dr. José Matías Alvarado Mentado, CINVESTAV",
         type: "talk",
@@ -85,8 +105,12 @@ const programDays: ProgramDay[] = [
       },
       {
         time: "11:15 - 12:00",
-        title: "Impact of Altered Oxygen Level on the Growth Dynamics of Hanging Tumor.",
+        title: "Reconocimiento de retinopatía leucémica usando el conocimiento de retinopatía diabética.",
         speaker: "Dr. Leopoldo Altamirano Robles",
+        description:
+          "En la conferencia se presentará una visión general del estado actual de la inteligencia artificial en el diagnóstico de retinopatía leucemia (RL). Se expondrá la situación predominante en esta área y como usando el conocimiento que se tiene sobre retinopatía diabética se han solucionado problemas relacionados con RL usando entre otras herramientas transferencia de aprendizaje. La charla concluirá con una perspectiva sobre las proyecciones futuras de este tipo de aprendizaje.",
+        articleUrl: "https://link.springer.com/chapter/10.1007/978-3-031-62836-8_23",
+        articleLabel: "Recognition of Leukemic Retinopathy Using Knowledge of Diabetic Retinopathy",
         location: "Auditorio Jorge Suárez Díaz, Depto. de Computación - CINVESTAV",
         coordinator: "Coordinador: Dr. José Matías Alvarado Mentado, CINVESTAV",
         type: "talk",
@@ -111,7 +135,10 @@ const programDays: ProgramDay[] = [
       },
       {
         time: "13:00 - 14:00",
-        title: "Mesa Redonda",
+        title:
+          "Respuesta inmune de la Tierra y mitigación del calentamiento global: Medicina, biología, y aprendizaje automático en acción",
+        articleUrl: "/RespInmuneTierraMesaRedonda.pdf",
+        articleLabel: "Ver documento de la Mesa Redonda",
         location: "Auditorio Jorge Suárez Díaz, Depto. de Computación - CINVESTAV",
         coordinator: "Coordina: Matías Alvarado",
         type: "roundtable",
@@ -122,6 +149,7 @@ const programDays: ProgramDay[] = [
   {
     dayLabel: "Día 2",
     heading: "21 de abril · Auditorio Adolfo Guzmán Arenas, CIC-IPN",
+    locationName: "Auditorio Adolfo Guzmán Arenas, CIC-IPN",
     coordinator: "Coordinador: Dr. Alfonso Rojas Domínguez, CIC-IPN",
     accent: "#38bdf8",
     items: [
@@ -137,7 +165,7 @@ const programDays: ProgramDay[] = [
         time: "09:15 - 10:00",
         title:
           "Computación al rescate: predicción de complejos proteicos en infección viral, el caso FUT8–LC–VP1 en calicivirus felino.",
-        speaker: "Dra. Ana Lorena Gutiérrez",
+        speaker: "Dra. Ana Lorena Gutiérrez Escolano",
         location: "Auditorio Adolfo Guzmán Arenas, CIC-IPN",
         coordinator: "Coordinador: Dr. Alfonso Rojas Domínguez, CIC-IPN",
         type: "talk",
@@ -244,37 +272,160 @@ function ProgramSpeaker({ item }: { item: AgendaItem }) {
     return (
       <span className="flex flex-col gap-1">
         {inaugurationNames.map((name) => (
-          <span key={name}>{renderInstitutionalName(name)}</span>
+          <span key={name}>{renderSpeakerLink(name, { color: "#0f172a", textDecoration: "underline", textUnderlineOffset: "0.12em" })}</span>
         ))}
       </span>
     );
   }
 
-  return <span>{renderInstitutionalName(item.speaker)}</span>;
+  return (
+    <span>
+      {renderSpeakerLink(item.speaker, {
+        color: "#0f172a",
+        textDecoration: "underline",
+        textUnderlineOffset: "0.12em",
+      })}
+    </span>
+  );
 }
 
-function renderInstitutionalName(name: string) {
-  const cleanName = name.trim();
-  const institutionalLinks: Record<string, string> = {
-    "Dr. José Matías Alvarado Mentado": matiasInstitutionalUrl,
-    "Matías Alvarado": matiasInstitutionalUrl,
-    "Dra. Ana Lorena Gutiérrez": anaLorenaInstitutionalUrl,
-    "Dra. Ana Lorena Gutiérrez Escolano": anaLorenaInstitutionalUrl,
-    "Dr. José Vázquez Prado": joseVazquezInstitutionalUrl,
-    "José Vázquez Prado": joseVazquezInstitutionalUrl,
-    "Dr. Leopoldo Altamirano Robles": leopoldoInstitutionalUrl,
-    "Leopoldo Altamirano Robles": leopoldoInstitutionalUrl,
-  };
-  const url = institutionalLinks[cleanName];
+function ProgramTitle({ item }: { item: AgendaItem }) {
+  if (!item.title) {
+    return null;
+  }
 
-  if (!url) {
-    return cleanName;
+  const target = talkSummaryTargets[item.title];
+
+  if (!target) {
+    return <>{item.title}</>;
   }
 
   return (
-    <a href={url} target="_blank" rel="noreferrer" style={{ color: "#0f172a", textDecoration: "underline" }}>
-      {cleanName}
+    <a
+      href={target}
+      className="underline decoration-slate-300 underline-offset-4 transition-colors duration-300 hover:text-sky-700"
+      style={{ color: "inherit" }}
+    >
+      {item.title}
     </a>
+  );
+}
+
+function getLocationMeta(location: string) {
+  if (location.includes("CIC-IPN")) {
+    return {
+      address: cicAddress,
+      mapsUrl: cicMapsUrl,
+      buttonLabel: "Ver ubicación en Google Maps",
+    };
+  }
+
+  return {
+    address: cinvestavAddress,
+    mapsUrl: cinvestavMapsUrl,
+    buttonLabel: "Ver ubicación del Departamento de Computación",
+  };
+}
+
+function LocationDetails({
+  location,
+  accent,
+  notice,
+}: {
+  location: string;
+  accent: string;
+  notice?: string;
+}) {
+  const { address, mapsUrl, buttonLabel } = getLocationMeta(location);
+
+  return (
+    <div
+      className="rounded-2xl px-4 py-3"
+      style={{
+        background: "rgba(248,250,252,0.96)",
+        border: "1px solid rgba(148,163,184,0.16)",
+      }}
+    >
+      <p
+        className="mb-1"
+        style={{
+          fontFamily: "Space Mono, monospace",
+          fontSize: "0.62rem",
+          color: accent,
+          letterSpacing: "0.08em",
+        }}
+      >
+        UBICACIÓN
+      </p>
+
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+        <div className="max-w-2xl">
+          <p
+            style={{
+              fontFamily: "Inter, sans-serif",
+              fontSize: "0.93rem",
+              lineHeight: 1.6,
+              color: "#0f172a",
+              fontWeight: 700,
+            }}
+          >
+            <MapPin size={13} style={{ color: accent, display: "inline", marginRight: 6 }} />
+            {location}
+          </p>
+          <p
+            style={{
+              fontFamily: "Inter, sans-serif",
+              fontSize: "0.88rem",
+              lineHeight: 1.65,
+              color: "rgba(51, 65, 85, 0.92)",
+              marginTop: "0.35rem",
+            }}
+          >
+            {address}
+          </p>
+        </div>
+
+        <a
+          href={mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-full px-4 py-2 transition-all duration-300 hover:scale-[1.02]"
+          style={{
+            fontFamily: "Inter, sans-serif",
+            fontSize: "0.88rem",
+            fontWeight: 700,
+            color: "#0f172a",
+            background: `${accent}14`,
+            border: `1px solid ${accent}30`,
+          }}
+        >
+          {buttonLabel}
+        </a>
+      </div>
+
+      {notice && (
+        <div
+          className="mt-4 rounded-2xl px-4 py-3"
+          style={{
+            background: "#fef3c7",
+            border: "1px solid rgba(234, 179, 8, 0.35)",
+          }}
+        >
+          <p
+            style={{
+              fontFamily: "Inter, sans-serif",
+              fontSize: "0.9rem",
+              lineHeight: 1.7,
+              color: "#111827",
+            }}
+          >
+            <strong>Importante:</strong> el registro para ingresar pudiera tardar varios minutos. Se recomienda
+            hacerlo a las 8:30 am. De la entrada principal de Cinvestav al auditorio del Departamento de
+            Computación, son 5 minutos caminando.
+          </p>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -296,62 +447,6 @@ export function TopicsSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
-        <div className="mb-16 text-center">
-          <div
-            className="mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5"
-            style={{
-              background: "rgba(232,121,249,0.1)",
-              border: "1px solid rgba(232,121,249,0.25)",
-            }}
-          >
-            <span
-              style={{
-                fontFamily: "Space Mono, monospace",
-                fontSize: "0.7rem",
-                color: "#e879f9",
-                letterSpacing: "0.12em",
-              }}
-            >
-              PROGRAMA
-            </span>
-          </div>
-
-          <h2
-            className="mb-4"
-            style={{
-              fontFamily: "Space Grotesk, sans-serif",
-              fontWeight: 700,
-              fontSize: "clamp(2rem, 3.6vw, 3.1rem)",
-              letterSpacing: "-0.02em",
-              color: "#14213d",
-            }}
-          >
-            Programa completo ·{" "}
-            <span
-              style={{
-                background: "linear-gradient(135deg, #e879f9, #a855f7, #38bdf8)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              20 y 21 de abril
-            </span>
-          </h2>
-
-          <p
-            className="mx-auto max-w-3xl"
-            style={{
-              fontFamily: "Inter, sans-serif",
-              fontSize: "1rem",
-              lineHeight: 1.75,
-              color: "rgba(51, 65, 85, 0.9)",
-            }}
-          >
-            Consulta la agenda oficial del taller por día, con horarios, sedes, coordinación y
-            participación académica confirmada.
-          </p>
-        </div>
-
         <div className="grid gap-10">
           {programDays.map((day, dayIndex) => (
             <section
@@ -368,7 +463,7 @@ export function TopicsSection() {
               }}
             >
               <div className="px-6 py-6 md:px-8" style={{ borderBottom: "1px solid rgba(148,163,184,0.16)" }}>
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                   <div>
                     <div
                       className="mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5"
@@ -393,51 +488,68 @@ export function TopicsSection() {
                     <h3
                       style={{
                         fontFamily: "Space Grotesk, sans-serif",
-                        fontWeight: 700,
-                        fontSize: "clamp(1.2rem, 1.7vw, 1.45rem)",
+                        fontWeight: 800,
+                        fontSize: "clamp(1.55rem, 2.4vw, 2.1rem)",
                         color: "#14213d",
-                        lineHeight: 1.28,
+                        lineHeight: 1.18,
                       }}
                     >
-                      {day.heading.split(" · ")[0]}
+                      <span
+                        style={{
+                          display: "inline-block",
+                          padding: "0.18rem 0.7rem",
+                          borderRadius: "999px",
+                          background: `linear-gradient(135deg, ${day.accent}18, rgba(56,189,248,0.12))`,
+                          border: `1px solid ${day.accent}30`,
+                          color: dayIndex === 0 ? "#be185d" : "#1d4ed8",
+                          boxShadow: `0 12px 24px ${day.accent}14`,
+                        }}
+                      >
+                        {day.heading.split(" · ")[0]}
+                      </span>
                     </h3>
-                    <p
-                      style={{
-                        fontFamily: "Inter, sans-serif",
-                        fontSize: "0.58rem",
-                        color: "#1e3a8a",
-                        lineHeight: 1.55,
-                        letterSpacing: "0.03em",
-                        marginTop: "0.45rem",
-                      }}
-                    >
-                      {day.heading.split(" · ")[1]}
-                    </p>
                   </div>
 
-                  <div
-                    className="rounded-2xl px-4 py-3"
-                    style={{
-                      background: "rgba(248,250,252,0.96)",
-                      border: "1px solid rgba(148,163,184,0.18)",
-                    }}
-                  >
-                    <p
+                  <div className="flex w-full max-w-xl flex-col gap-3">
+                    <LocationDetails
+                      location={day.locationName}
+                      accent={day.accent}
+                      notice={day.dayLabel === "Día 1" ? entryNotice : undefined}
+                    />
+                    <div
+                      className="rounded-2xl px-4 py-3"
                       style={{
-                        fontFamily: "Inter, sans-serif",
-                        fontSize: "0.92rem",
-                        lineHeight: 1.65,
-                        color: "rgba(51, 65, 85, 0.92)",
+                        background: "rgba(248,250,252,0.96)",
+                        border: "1px solid rgba(148,163,184,0.18)",
                       }}
                     >
-                      {day.coordinator === "Coordinador: Dr. José Matías Alvarado Mentado, CINVESTAV" ? (
-                        <>
-                          Coordinador: {renderInstitutionalName("Dr. José Matías Alvarado Mentado")}, CINVESTAV
-                        </>
-                      ) : (
-                        day.coordinator
-                      )}
-                    </p>
+                      <p
+                        style={{
+                          fontFamily: "Inter, sans-serif",
+                          fontSize: "0.92rem",
+                          lineHeight: 1.65,
+                          color: "rgba(51, 65, 85, 0.92)",
+                        }}
+                      >
+                        {day.coordinator === "Coordinador: Dr. José Matías Alvarado Mentado, CINVESTAV" ? (
+                          <>
+                            Coordinador:{" "}
+                            {renderSpeakerLink("Dr. José Matías Alvarado Mentado", {
+                              color: "#0f172a",
+                              textDecoration: "underline",
+                              textUnderlineOffset: "0.12em",
+                            })}
+                            , CINVESTAV
+                          </>
+                        ) : (
+                          linkifySpeakerContent(day.coordinator, {
+                            color: "#0f172a",
+                            textDecoration: "underline",
+                            textUnderlineOffset: "0.12em",
+                          })
+                        )}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -538,14 +650,14 @@ export function TopicsSection() {
                                     lineHeight: 1.45,
                                   }}
                                 >
-                                  {item.title}
+                                  <ProgramTitle item={item} />
                                 </h4>
                               )}
 
                               {item.speaker &&
                                 (item.title === "Inauguración" ||
                                 item.title ===
-                                  "Presentación del Taller de IA y Aprendizaje Automático para la Medicina de Precisión y de Sistemas, TIAAA-MPS 2026." ? (
+                                  "Presentación del Taller de IA y Aprendizaje Automático para la Medicina de Precisión y de Sistemas." ? (
                                   <div
                                     style={{
                                       fontFamily: "Inter, sans-serif",
@@ -570,6 +682,19 @@ export function TopicsSection() {
                                   </p>
                                 ))}
 
+                              {item.institution && (
+                                <p
+                                  style={{
+                                    fontFamily: "Inter, sans-serif",
+                                    fontSize: "0.88rem",
+                                    color: "#475569",
+                                    lineHeight: 1.7,
+                                  }}
+                                >
+                                  {item.institution}
+                                </p>
+                              )}
+
                               {item.type === "roundtable" && item.coordinator && (
                                 <p
                                   style={{
@@ -579,42 +704,61 @@ export function TopicsSection() {
                                     lineHeight: 1.7,
                                   }}
                                 >
-                                  Coordina: {renderInstitutionalName("Matías Alvarado")}
+                                  Coordina:{" "}
+                                  {renderSpeakerLink("Matías Alvarado", {
+                                    color: "#0f172a",
+                                    textDecoration: "underline",
+                                    textUnderlineOffset: "0.12em",
+                                  })}
                                 </p>
                               )}
 
-                              {item.location && (
+                              {item.description && (
                                 <div
-                                  className="rounded-2xl px-4 py-3"
+                                  className="rounded-[1.25rem] px-4 py-4"
                                   style={{
-                                    background: "rgba(248,250,252,0.96)",
+                                    background: "rgba(248,250,252,0.92)",
                                     border: "1px solid rgba(148,163,184,0.16)",
                                   }}
                                 >
                                   <p
-                                    className="mb-1"
-                                    style={{
-                                      fontFamily: "Space Mono, monospace",
-                                      fontSize: "0.62rem",
-                                      color: item.accent,
-                                      letterSpacing: "0.08em",
-                                    }}
-                                  >
-                                    UBICACIÓN
-                                  </p>
-                                  <p
                                     style={{
                                       fontFamily: "Inter, sans-serif",
-                                      fontSize: "0.62rem",
-                                      lineHeight: 1.6,
-                                      color: "#1e3a8a",
+                                      fontSize: "0.92rem",
+                                      color: "#475569",
+                                      lineHeight: 1.75,
                                     }}
                                   >
-                                    <MapPin size={13} style={{ color: item.accent, display: "inline", marginRight: 6 }} />
-                                    {item.location}
+                                    {linkifySpeakerContent(item.description, {
+                                      color: "#0f172a",
+                                      textDecoration: "underline",
+                                      textUnderlineOffset: "0.12em",
+                                    })}
                                   </p>
                                 </div>
                               )}
+
+                              {item.articleUrl && item.articleLabel && (
+                                <a
+                                  href={item.articleUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex max-w-full items-center rounded-full px-4 py-2.5 transition-all duration-300 hover:-translate-y-0.5"
+                                  style={{
+                                    fontFamily: "Inter, sans-serif",
+                                    fontSize: "0.88rem",
+                                    fontWeight: 600,
+                                    color: "#0f172a",
+                                    background: "rgba(255,255,255,0.96)",
+                                    border: `1px solid ${item.accent}30`,
+                                    boxShadow: "0 10px 24px rgba(148,163,184,0.12)",
+                                    lineHeight: 1.5,
+                                  }}
+                                >
+                                  {item.articleLabel}
+                                </a>
+                              )}
+
                             </div>
                           </div>
                         </article>
@@ -627,12 +771,14 @@ export function TopicsSection() {
           ))}
 
           <div
+            id="posters"
             className="overflow-hidden rounded-[2rem]"
             style={{
               background: "linear-gradient(180deg, rgba(255,255,255,0.98), rgba(243,248,255,0.95))",
               border: "1px solid rgba(56,189,248,0.24)",
               boxShadow: "0 24px 80px rgba(148, 163, 184, 0.16)",
               backdropFilter: "blur(18px)",
+              scrollMarginTop: "7rem",
             }}
           >
             <div className="px-6 py-6 md:px-8" style={{ borderBottom: "1px solid rgba(148,163,184,0.16)" }}>
@@ -702,7 +848,7 @@ export function TopicsSection() {
                 <a
                   href={posterPageUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 break-all transition-opacity hover:opacity-80"
                   style={{
                     fontFamily: "Inter, sans-serif",

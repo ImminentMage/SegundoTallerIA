@@ -64,7 +64,7 @@ export function Footer() {
                     lineHeight: 1.3,
                   }}
                 >
-                  2º Taller de IA y AA para la Medicina de Precisión y de Sistemas
+                  2º Taller de IA y Aprendizaje Automático para Medicina de Precisión y de Sistemas
                 </div>
                 <div
                   style={{
@@ -150,10 +150,10 @@ export function Footer() {
                   lineHeight: 1.6,
                 }}
               >
-                Lunes 20 de abril · Auditorio Jorge Suárez Díaz,
-                <br />
-                Departamento de Computación, Cinvestav
-              </span>
+                  20 de abril · Auditorio Suárez Díaz,
+                  <br />
+                  Departamento de Computación, Cinvestav
+                </span>
             </div>
           </div>
 

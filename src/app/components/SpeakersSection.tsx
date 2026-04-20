@@ -4,28 +4,25 @@ import irvingPhoto from "../../../Ponentes/6b316440-3db2-df4f-df85-5013fa2ac5c5-
 import leopoldoPhoto from "../../../Ponentes/Leopoldo Altamirano Robles.jpeg";
 import matiasPhoto from "../../../Ponentes/MATIASALVARADO-600-600-p-L-97.jpg";
 import { SectionGapParticles } from "./SectionGapParticles";
-
-const matiasInstitutionalUrl =
-  "https://cinvestav.mx/investigacion/directorio-de-investigacion/jose-matias-alvarado-mentado";
-const anaLorenaInstitutionalUrl =
-  "https://www.cinvestav.mx/investigacion/directorio-de-investigacion/ana-lorena-gutierrez-escolano";
-const joseVazquezInstitutionalUrl =
-  "https://www.cinvestav.mx/zacatenco/farmacologia/conocimiento/directorio-de-investigacion/jose-vazquez-prado";
-const leopoldoInstitutionalUrl =
-  "https://ccc.inaoep.mx/directorio-de-investigadores-y-personal/investigadores/leopoldo-altamirano-robles";
-
-// TODO: Add official institutional page URLs for Alfonso Rojas Domínguez and Irving Ulises Martínez Vargas if confirmed.
+import { linkifySpeakerContent, renderSpeakerLink } from "./speakerLinks";
 
 const confirmed = [
   "Alfonso Rojas Domínguez",
   "José Vázquez Prado",
   "Leopoldo Altamirano Robles",
-  "Irving Martínez Vargas",
+  "Irving Ulises Martínez Vargas",
   "Matías Alvarado",
+  "Ana Lorena Gutiérrez Escolano",
+  "Ricardo Menchaca",
+  "Ricardo Barrón",
+  "Lourdes Noemí Santos",
+  "Jesús Yaljá Montiel",
+  "Andrés Espinal",
 ];
 
 const featuredTalks = [
   {
+    targetId: "ponencia-ana-lorena",
     title:
       "Computación al rescate:predicción de complejos proteicos en infección viral, el caso FUT8–LC–VP1 en calicivirus felino.",
     speaker: "Dra. Ana Lorena Gutiérrez Escolano",
@@ -41,11 +38,12 @@ const featuredTalks = [
     imageBg: "linear-gradient(180deg, rgba(239,246,255,0.98), rgba(224,242,254,0.92))",
   },
   {
-    title: "Reconocimiento de retinopatía leucémica usando el conocimiento de retinopatía diabética",
+    targetId: "ponencia-leopoldo-altamirano",
+    title: "Reconocimiento de retinopatía leucémica usando el conocimiento de retinopatía diabética.",
     speaker: "Dr. Leopoldo Altamirano Robles",
     photo: leopoldoPhoto,
     summary:
-      "En la conferencia se presentará una visión general del estado actual de la inteligencia artificial en el diagnóstico de retinopatía leucémica (RL). Se expondrá la situación predominante en esta área y cómo, usando el conocimiento que se tiene sobre retinopatía diabética, se han solucionado problemas relacionados con RL mediante herramientas como la transferencia de aprendizaje. La charla concluirá con una perspectiva sobre las proyecciones futuras de este tipo de aprendizaje.",
+      "En la conferencia se presentará una visión general del estado actual de la inteligencia artificial en el diagnóstico de retinopatía leucémica (RL). Se expondrá la situación predominante en esta área y cómo, usando el conocimiento que se tiene sobre retinopatía diabética, se han solucionado problemas relacionados con RL usando, entre otras herramientas, transferencia de aprendizaje. La charla concluirá con una perspectiva sobre las proyecciones futuras de este tipo de aprendizaje.",
     bio:
       "Investigador invitado en el programa del taller con una ponencia centrada en visión por computadora aplicada al diagnóstico biomédico, transferencia de aprendizaje y reutilización de conocimiento clínico entre dominios relacionados.",
     tags: ["Retinopatía leucémica", "Retinopatía diabética", "Transferencia de aprendizaje", "Diagnóstico con IA"],
@@ -56,6 +54,7 @@ const featuredTalks = [
     articleUrl: "https://link.springer.com/chapter/10.1007/978-3-031-62836-8_23",
   },
   {
+    targetId: "ponencia-irving-martinez",
     title: "Predicción de respuesta a la inmunoterapia en cáncer de mama con scRNA-seq y aprendizaje automático",
     speaker: "Dr. Irving Ulises Martínez Vargas",
     photo: irvingPhoto,
@@ -66,7 +65,7 @@ const featuredTalks = [
         Irving Ulises Martínez Vargas es Doctor en Ciencia en Infectómica y Patogénesis Molecular en
         el CINVESTAV. Su área de investigación es la inmunología de mucosas en inflamación y cáncer.
         Su acercamiento al área de aprendizaje automático inicio durante una estancia posdoctoral con
-        el Dr. {renderInstitutionalName("Matías Alvarado")} donde ha participado en aplicación de
+        el Dr. {renderSpeakerLink("Matías Alvarado")} donde ha participado en aplicación de
         nuevos métodos para búsqueda de biomarcadores en cáncer y el modelado de la respuesta inmune
         anti-tumoral. Hizo estancia doctoral en la Universidad de Johns Hopkins y como posdoctorado en
         la Escuela de Medicina Icahn del Hospital Mount Sinai. Actualmente está adscrito al Centro de
@@ -81,12 +80,15 @@ const featuredTalks = [
     imageBg: "linear-gradient(180deg, rgba(250,245,255,0.98), rgba(243,232,255,0.94))",
   },
   {
+    targetId: "ponencia-matias-alvarado",
     title:
-      "La respuesta inmune de la Tierra y el calentamiento global: Modelación con Hamiltoniano de Ising y uso de aprendizaje automático",
+      "Respuesta inmune de la Tierra y mitigación del calentamiento global: Medicina, biología, y aprendizaje automático en acción",
     speaker: "Matías Alvarado Mentado",
     photo: matiasPhoto,
     documentSpeaker: "Matías Alvarado Mentado",
     documentInstitution: "Departamento de Computación, Centro de Investigación y de Estudios Avanzados",
+    articleUrl: "/RespInmuneTierraMesaRedonda.pdf",
+    articleLabel: "Ver documento de la Mesa Redonda",
     summary: (
       <>
         Nuestro planeta Tierra ha dado origen y evolución a la vida con la alta diversidad y
@@ -95,15 +97,14 @@ const featuredTalks = [
         terrestre alerta sobre posibles daños irreversibles. En medicina se sabe que la{" "}
         <em>fiebre</em> es parte del proceso curativo de una enfermedad. Pero, no debe superar el
         umbral que dañaría órganos y funciones vitales de manera irreversible. Lo cual aplica para
-        el calentamiento global terrestre. En esta conferencia trazaré una propuesta para la
+        el calentamiento global terrestre. En esta conferencia se traza una propuesta para la
         modelación y simulación de la respuesta inmune de la Tierra y medidas de mitigación del
         cambio climático. La herramienta formal es el Modelo de Ising y los métodos de aprendizaje
-        automático para el procesamiento de la información real. Evitar que suba la{" "}
-        <em>fiebre terrestre</em> es esencial para evitarle daños irreversibles.
+        automático para el procesamiento de la información real.
       </>
     ),
     bio:
-      "*MAM es doctor en Matemáticas con especialidad en Artifical Intelligence. Su trabajo de investigación es interdisciplinario. En los últimos 10 años ha aplicado el Modelo de Ising, clásico de la termodinámica física, para la modelación y el diseño de algoritmos de la respuesta inmune al cáncer. Asimismo, el Equilibrio de Nash para diseñar estrategias de cooperación para mitigar el calentamiento global. En ambas líneas de trabajo con la aplicación del aprendizaje automático inteligente para procesar datos reales y obtener información útil a la toma de decisiones.",
+      "MAM es doctor en Matemáticas con especialidad en Inteligencia Artificial. Su trabajo de investigación es interdisciplinario. En los últimos años ha aplicado el Modelo de Ising para la modelación y el diseño de algoritmos de la respuesta inmune al cáncer, así como estrategias de cooperación para mitigar el calentamiento global mediante aprendizaje automático aplicado a datos reales.",
     tags: ["Modelo de Ising", "Cambio climático", "Aprendizaje automático", "Respuesta inmune"],
     accent: "#22d3ee",
     accentSecondary: "#38bdf8",
@@ -111,31 +112,6 @@ const featuredTalks = [
     imageBg: "linear-gradient(180deg, rgba(240,253,250,0.98), rgba(204,251,241,0.94))",
   },
 ];
-
-function renderInstitutionalName(name: string) {
-  const links: Record<string, string> = {
-    "Dr. José Matías Alvarado Mentado": matiasInstitutionalUrl,
-    "Matías Alvarado": matiasInstitutionalUrl,
-    "Matías Alvarado Mentado": matiasInstitutionalUrl,
-    "Dra. Ana Lorena Gutiérrez": anaLorenaInstitutionalUrl,
-    "Dra. Ana Lorena Gutiérrez Escolano": anaLorenaInstitutionalUrl,
-    "José Vázquez Prado": joseVazquezInstitutionalUrl,
-    "Dr. José Vázquez Prado": joseVazquezInstitutionalUrl,
-    "Leopoldo Altamirano Robles": leopoldoInstitutionalUrl,
-    "Dr. Leopoldo Altamirano Robles": leopoldoInstitutionalUrl,
-  };
-  const url = links[name];
-
-  if (!url) {
-    return name;
-  }
-
-  return (
-    <a href={url} target="_blank" rel="noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>
-      {name}
-    </a>
-  );
-}
 
 export function SpeakersSection() {
   return (
@@ -201,10 +177,10 @@ export function SpeakersSection() {
                     fontFamily: "Space Grotesk, sans-serif",
                     fontWeight: 500,
                     fontSize: "0.9rem",
-                    color: "#334155",
+                  color: "#334155",
                   }}
                 >
-                  {renderInstitutionalName(name)}
+                  {renderSpeakerLink(name)}
                 </span>
               </div>
             ))}
@@ -247,34 +223,21 @@ export function SpeakersSection() {
                   letterSpacing: "0.12em",
                 }}
               >
-                PONENCIAS DESTACADAS
+                PONENCIAS
               </span>
             </div>
             <h2
-              className="mb-4"
+              className="mb-2"
               style={{
                 fontFamily: "Space Grotesk, sans-serif",
                 fontWeight: 700,
                 fontSize: "clamp(2rem, 3.5vw, 3rem)",
                 letterSpacing: "-0.02em",
-                  color: "#14213d",
+                color: "#7A1F2B",
               }}
             >
-              2º Taller de Inteligencia Artificial y Aprendizaje Automático para la Medicina de
-              Precisión y de Sistemas, TIAAA-MPS 2026
+              2º Taller de Inteligencia Artificial y Aprendizaje Automático para la Medicina de Precisión y de Sistemas
             </h2>
-            <p
-              className="max-w-2xl mx-auto"
-              style={{
-                fontFamily: "Inter, sans-serif",
-                fontSize: "1rem",
-                color: "rgba(51,65,85,0.88)",
-                lineHeight: 1.75,
-              }}
-            >
-              Selección de ponencias sobre infección viral, diagnóstico biomédico, inmunoterapia y
-              modelación aplicada.
-            </p>
           </div>
 
           <div className="grid gap-10">
@@ -283,12 +246,14 @@ export function SpeakersSection() {
               return (
                 <article
                   key={talk.speaker}
+                  id={talk.targetId}
                   className="overflow-hidden rounded-[2rem]"
                   style={{
                     background: "linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,248,255,0.95))",
                     border: `1px solid ${talk.accent}32`,
                     boxShadow: "0 18px 70px rgba(148, 163, 184, 0.16)",
                     backdropFilter: "blur(18px)",
+                    scrollMarginTop: "7rem",
                   }}
                 >
                   <div className="grid lg:grid-cols-[320px_minmax(0,1fr)]">
@@ -350,7 +315,7 @@ export function SpeakersSection() {
                                   lineHeight: 1.3,
                                 }}
                               >
-                                {renderInstitutionalName("Leopoldo Altamirano Robles")}
+                                {renderSpeakerLink("Leopoldo Altamirano Robles")}
                               </p>
                               <p
                                 className="mt-2"
@@ -391,7 +356,7 @@ export function SpeakersSection() {
                               lineHeight: 1.25,
                             }}
                           >
-                            {renderInstitutionalName(talk.speaker)}
+                            {renderSpeakerLink(talk.speaker)}
                           </p>
                           <p
                             style={{
@@ -449,7 +414,7 @@ export function SpeakersSection() {
                               fontStyle: "italic",
                             }}
                           >
-                            {renderInstitutionalName(talk.documentSpeaker)}
+                            {renderSpeakerLink(talk.documentSpeaker)}
                           </p>
                           <p
                             style={{
@@ -471,7 +436,7 @@ export function SpeakersSection() {
                         <a
                           href={talk.articleUrl}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="mb-5 inline-flex items-center rounded-full px-4 py-2 transition-all duration-300 hover:-translate-y-0.5"
                           style={{
                             background: `${talk.accent}12`,
@@ -482,7 +447,9 @@ export function SpeakersSection() {
                             letterSpacing: "0.06em",
                           }}
                         >
-                          VER ARTÍCULO RELACIONADO
+                          {"articleLabel" in talk && talk.articleLabel
+                            ? talk.articleLabel
+                            : "Recognition of Leukemic Retinopathy Using Knowledge of Diabetic Retinopathy"}
                         </a>
                       )}
 
@@ -512,7 +479,7 @@ export function SpeakersSection() {
                              color: "#475569",
                           }}
                         >
-                          {talk.summary}
+                          {linkifySpeakerContent(talk.summary)}
                         </p>
                       </div>
 
@@ -542,7 +509,7 @@ export function SpeakersSection() {
                              color: "#475569",
                            }}
                          >
-                          {talk.bio}
+                          {linkifySpeakerContent(talk.bio)}
                         </p>
                       </div>
                     </div>

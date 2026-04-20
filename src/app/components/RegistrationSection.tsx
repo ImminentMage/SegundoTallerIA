@@ -52,16 +52,7 @@ export function RegistrationSection() {
               color: "#14213d",
             }}
           >
-            Próximamente{" "}
-            <span
-              style={{
-                background: "linear-gradient(135deg, #e879f9, #a855f7, #38bdf8)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              más detalles
-            </span>
+            Información general
           </h2>
           <p
             className="max-w-2xl mx-auto"
@@ -72,8 +63,10 @@ export function RegistrationSection() {
               lineHeight: 1.75,
             }}
           >
-            Esta página reúne la información académica confirmada del taller. Los datos
-            complementarios de participación y registro se incorporarán cuando estén confirmados.
+            Esta página reúne la información académica confirmada del 2º Taller de Inteligencia
+            Artificial y Aprendizaje Automático para la Medicina de Precisión y de Sistemas. Los
+            datos complementarios de participación y registro se incorporarán cuando estén
+            confirmados.
           </p>
         </div>
 
@@ -142,7 +135,7 @@ export function RegistrationSection() {
                   style={{
                     fontFamily: "Inter, sans-serif",
                     fontSize: "0.8rem",
-                    color: "rgba(191, 208, 237, 0.76)",
+                    color: "#475569",
                     lineHeight: 1.6,
                   }}
                 >
@@ -165,7 +158,7 @@ export function RegistrationSection() {
               boxShadow: "0 0 25px rgba(168,85,247,0.4)",
             }}
           >
-            Ver programa
+            Programa
             <ArrowRight size={17} />
           </a>
           <a

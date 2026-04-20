@@ -123,7 +123,7 @@ Subtext:
 “CAFÉ y sesión de posters”
 
 11:15
-“Impact of Altered Oxygen Level on the Growth Dynamics of Hanging Tumor”
+“Reconocimiento de retinopatía leucémica usando el conocimiento de retinopatía diabética.”
 Subtext:
 “Leopoldo Altamirano Robles”
 
